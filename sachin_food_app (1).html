@@ -1,0 +1,1027 @@
+
+<style>
+  @import url('https://fonts.googleapis.com/css2?family=Nunito:wght@400;500;600;700;800&display=swap');
+  *{box-sizing:border-box;margin:0;padding:0;}
+  :root{
+    --red:#e23744;--red-light:#ffeef0;--dark:#1c1c1c;--text:#3d4152;--muted:#93959f;
+    --border:#e9e9eb;--bg:#f4f4f5;--white:#fff;--green:#3ab54b;--orange:#ff7c00;
+  }
+  body,html{font-family:'Nunito',sans-serif;background:var(--bg);color:var(--text);max-width:430px;margin:0 auto;position:relative;min-height:100vh;}
+  .screen{display:none;flex-direction:column;min-height:100vh;background:var(--bg);}
+  .screen.active{display:flex;}
+  .topbar{background:var(--white);padding:12px 16px;border-bottom:1px solid var(--border);position:sticky;top:0;z-index:100;}
+  .bottomnav{background:var(--white);border-top:1px solid var(--border);display:flex;position:sticky;bottom:0;z-index:100;}
+  .bnav-item{flex:1;display:flex;flex-direction:column;align-items:center;padding:10px 4px 8px;cursor:pointer;gap:3px;font-size:10px;color:var(--muted);transition:.15s;}
+  .bnav-item.active{color:var(--red);}
+  .bnav-item svg{width:22px;height:22px;}
+  .scroll-area{flex:1;overflow-y:auto;padding-bottom:4px;}
+  .btn-red{background:var(--red);color:var(--white);border:none;border-radius:8px;padding:14px;font-size:15px;font-weight:700;cursor:pointer;width:100%;font-family:'Nunito',sans-serif;}
+  .btn-outline{background:var(--white);color:var(--red);border:1.5px solid var(--red);border-radius:8px;padding:12px;font-size:14px;font-weight:700;cursor:pointer;width:100%;font-family:'Nunito',sans-serif;}
+  .badge{background:var(--red);color:var(--white);border-radius:10px;font-size:10px;font-weight:800;padding:2px 6px;min-width:18px;text-align:center;}
+  .chip{background:var(--bg);border:1px solid var(--border);border-radius:20px;padding:6px 14px;font-size:13px;font-weight:600;cursor:pointer;white-space:nowrap;transition:.15s;}
+  .chip.active{background:var(--red);color:var(--white);border-color:var(--red);}
+  .tag{background:var(--red-light);color:var(--red);font-size:11px;font-weight:700;padding:2px 8px;border-radius:4px;}
+  .stars{color:#f5a623;font-size:12px;}
+  input{border:1px solid var(--border);border-radius:8px;padding:11px 14px;font-size:14px;font-family:'Nunito',sans-serif;outline:none;width:100%;transition:.15s;}
+  input:focus{border-color:var(--red);}
+  .card{background:var(--white);border-radius:12px;margin:0 12px 12px;overflow:hidden;box-shadow:0 1px 4px rgba(0,0,0,.06);}
+  .card-img{width:100%;height:160px;object-fit:cover;background:#f0f0f0;display:flex;align-items:center;justify-content:center;font-size:40px;}
+  .add-btn{border:1.5px solid var(--red);color:var(--red);background:var(--white);border-radius:6px;padding:5px 14px;font-size:13px;font-weight:800;cursor:pointer;font-family:'Nunito',sans-serif;transition:.15s;}
+  .add-btn:hover{background:var(--red-light);}
+  .qty-ctrl{display:flex;align-items:center;gap:8px;border:1.5px solid var(--red);border-radius:6px;overflow:hidden;}
+  .qty-btn{background:var(--white);border:none;color:var(--red);width:28px;height:28px;font-size:16px;font-weight:800;cursor:pointer;font-family:'Nunito',sans-serif;}
+  .qty-num{font-size:13px;font-weight:800;color:var(--red);min-width:16px;text-align:center;}
+  .divider{height:1px;background:var(--border);margin:0 16px;}
+  .section-title{font-size:17px;font-weight:800;color:var(--dark);padding:16px 16px 8px;}
+  .veg-dot{width:10px;height:10px;border-radius:50%;background:var(--green);display:inline-block;margin-right:4px;}
+  .nonveg-dot{width:10px;height:10px;border-radius:50%;background:#e23744;display:inline-block;margin-right:4px;}
+  .search-bar{display:flex;align-items:center;gap:10px;background:var(--white);border:1px solid var(--border);border-radius:10px;padding:10px 14px;margin:12px 16px;}
+  .search-bar input{border:none;padding:0;font-size:14px;flex:1;}
+  .toast{position:fixed;bottom:80px;left:50%;transform:translateX(-50%);background:var(--dark);color:var(--white);padding:10px 20px;border-radius:25px;font-size:13px;font-weight:600;z-index:999;opacity:0;transition:.3s;pointer-events:none;max-width:90%;}
+  .toast.show{opacity:1;}
+  ::-webkit-scrollbar{display:none;}
+</style>
+
+<div class="toast" id="toast"></div>
+
+<!-- HOME SCREEN -->
+<div class="screen active" id="screen-home">
+  <div class="topbar" style="padding:14px 16px;">
+    <div style="display:flex;justify-content:space-between;align-items:flex-start;">
+      <div>
+        <div style="display:flex;align-items:center;gap:4px;cursor:pointer;" onclick="goScreen('address')">
+          <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="var(--red)" stroke-width="2.5"><path d="M21 10c0 7-9 13-9 13S3 17 3 10a9 9 0 0118 0z"/><circle cx="12" cy="10" r="3"/></svg>
+          <span style="font-size:14px;font-weight:800;color:var(--dark);">Jabalpur, MP</span>
+          <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="var(--text)" stroke-width="2.5"><polyline points="6 9 12 15 18 9"/></svg>
+        </div>
+        <div style="font-size:11px;color:var(--muted);margin-top:1px;">Russell Chowk, Jabalpur</div>
+      </div>
+      <div style="display:flex;gap:14px;align-items:center;">
+        <div style="position:relative;cursor:pointer;" onclick="goScreen('cart')">
+          <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="var(--text)" stroke-width="2"><path d="M6 2L3 6v14a2 2 0 002 2h14a2 2 0 002-2V6l-3-4z"/><line x1="3" y1="6" x2="21" y2="6"/><path d="M16 10a4 4 0 01-8 0"/></svg>
+          <span class="badge" id="cart-badge" style="position:absolute;top:-6px;right:-6px;display:none;">0</span>
+        </div>
+        <div style="cursor:pointer;" onclick="goScreen('profile')">
+          <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="var(--text)" stroke-width="2"><path d="M20 21v-2a4 4 0 00-4-4H8a4 4 0 00-4 4v2"/><circle cx="12" cy="7" r="4"/></svg>
+        </div>
+      </div>
+    </div>
+  </div>
+  <div class="scroll-area">
+    <!-- Search Bar -->
+    <div class="search-bar" onclick="goScreen('search')">
+      <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="var(--muted)" stroke-width="2"><circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/></svg>
+      <input placeholder="Search for restaurants, cuisines..." readonly style="cursor:pointer;">
+    </div>
+
+    <!-- Banner -->
+    <div style="margin:0 12px 16px;border-radius:12px;overflow:hidden;background:linear-gradient(135deg,#e23744,#f97316);padding:20px;color:#fff;position:relative;">
+      <div style="font-size:11px;font-weight:700;letter-spacing:.5px;opacity:.85;">LIMITED TIME</div>
+      <div style="font-size:22px;font-weight:800;line-height:1.2;margin:4px 0;">Get 40% OFF<br>on first 3 orders</div>
+      <div style="font-size:12px;opacity:.85;margin-top:6px;">Use code: SACHIN40</div>
+      <div style="position:absolute;right:16px;top:50%;transform:translateY(-50%);font-size:60px;opacity:.15;">
+        <svg width="80" height="80" viewBox="0 0 24 24" fill="white"><path d="M18 8h1a4 4 0 010 8h-1"/><path d="M2 8h16v9a4 4 0 01-4 4H6a4 4 0 01-4-4V8z"/><line x1="6" y1="1" x2="6" y2="4"/><line x1="10" y1="1" x2="10" y2="4"/><line x1="14" y1="1" x2="14" y2="4"/></svg>
+      </div>
+    </div>
+
+    <!-- Categories -->
+    <div class="section-title">What's on your mind?</div>
+    <div style="display:grid;grid-template-columns:repeat(4,1fr);gap:10px;padding:0 12px 16px;">
+      <div id="cat-all" class="cat-item" onclick="filterCat('all')" style="display:flex;flex-direction:column;align-items:center;gap:6px;cursor:pointer;">
+        <div style="width:64px;height:64px;border-radius:50%;background:#ffeef0;display:flex;align-items:center;justify-content:center;border:2px solid #e23744;">
+          <svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="#e23744" stroke-width="2"><rect x="3" y="3" width="7" height="7"/><rect x="14" y="3" width="7" height="7"/><rect x="3" y="14" width="7" height="7"/><rect x="14" y="14" width="7" height="7"/></svg>
+        </div>
+        <span style="font-size:11px;font-weight:700;color:#e23744;">All</span>
+      </div>
+      <div onclick="filterCat('Pizza')" style="display:flex;flex-direction:column;align-items:center;gap:6px;cursor:pointer;">
+        <div style="width:64px;height:64px;border-radius:50%;background:#fff8f0;display:flex;align-items:center;justify-content:center;">
+          <svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="#f97316" stroke-width="1.5"><path d="M12 2L2 19h20L12 2z"/><path d="M12 6l-7 11h14L12 6z"/><circle cx="12" cy="13" r="2"/></svg>
+        </div>
+        <span style="font-size:11px;font-weight:600;">Pizza</span>
+      </div>
+      <div onclick="filterCat('Biryani')" style="display:flex;flex-direction:column;align-items:center;gap:6px;cursor:pointer;">
+        <div style="width:64px;height:64px;border-radius:50%;background:#f0fff4;display:flex;align-items:center;justify-content:center;">
+          <svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="#3ab54b" stroke-width="1.5"><ellipse cx="12" cy="16" rx="8" ry="4"/><path d="M4 16V8l8-4 8 4v8"/><path d="M8 12l4-2 4 2"/></svg>
+        </div>
+        <span style="font-size:11px;font-weight:600;">Biryani</span>
+      </div>
+      <div onclick="filterCat('Burger')" style="display:flex;flex-direction:column;align-items:center;gap:6px;cursor:pointer;">
+        <div style="width:64px;height:64px;border-radius:50%;background:#fffbf0;display:flex;align-items:center;justify-content:center;">
+          <svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="#f59e0b" stroke-width="1.5"><path d="M4 8h16"/><path d="M3 12h18"/><path d="M4 16h16"/><rect x="3" y="4" width="18" height="4" rx="2"/><rect x="3" y="16" width="18" height="4" rx="2"/></svg>
+        </div>
+        <span style="font-size:11px;font-weight:600;">Burgers</span>
+      </div>
+      <div onclick="filterCat('Chinese')" style="display:flex;flex-direction:column;align-items:center;gap:6px;cursor:pointer;">
+        <div style="width:64px;height:64px;border-radius:50%;background:#f5f0ff;display:flex;align-items:center;justify-content:center;">
+          <svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="#7c3aed" stroke-width="1.5"><path d="M4 4h16v2a8 8 0 01-16 0V4z"/><path d="M8 10v8m8-8v8m-4-8v8"/></svg>
+        </div>
+        <span style="font-size:11px;font-weight:600;">Chinese</span>
+      </div>
+      <div onclick="filterCat('South Indian')" style="display:flex;flex-direction:column;align-items:center;gap:6px;cursor:pointer;">
+        <div style="width:64px;height:64px;border-radius:50%;background:#fef2f2;display:flex;align-items:center;justify-content:center;">
+          <svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="#dc2626" stroke-width="1.5"><circle cx="12" cy="12" r="8"/><circle cx="12" cy="12" r="3"/><path d="M12 4v2m0 12v2M4 12h2m12 0h2"/></svg>
+        </div>
+        <span style="font-size:11px;font-weight:600;">South Indian</span>
+      </div>
+      <div onclick="filterCat('Dessert')" style="display:flex;flex-direction:column;align-items:center;gap:6px;cursor:pointer;">
+        <div style="width:64px;height:64px;border-radius:50%;background:#fdf2f8;display:flex;align-items:center;justify-content:center;">
+          <svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="#db2777" stroke-width="1.5"><path d="M12 2C8 2 4 6 4 10c0 4 4 6 8 12 4-6 8-8 8-12 0-4-4-8-8-8z"/></svg>
+        </div>
+        <span style="font-size:11px;font-weight:600;">Desserts</span>
+      </div>
+      <div onclick="filterCat('Rolls')" style="display:flex;flex-direction:column;align-items:center;gap:6px;cursor:pointer;">
+        <div style="width:64px;height:64px;border-radius:50%;background:#f0feff;display:flex;align-items:center;justify-content:center;">
+          <svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="#0891b2" stroke-width="1.5"><rect x="3" y="8" width="18" height="10" rx="5"/><path d="M6 8V7a6 6 0 0112 0v1"/><line x1="8" y1="12" x2="16" y2="12"/></svg>
+        </div>
+        <span style="font-size:11px;font-weight:600;">Rolls</span>
+      </div>
+    </div>
+
+    <!-- Filter chips -->
+    <div style="display:flex;gap:8px;padding:0 12px 12px;overflow-x:auto;">
+      <div class="chip active" id="filter-all" onclick="setFilter('all',this)">All</div>
+      <div class="chip" id="filter-veg" onclick="setFilter('veg',this)">Pure Veg</div>
+      <div class="chip" id="filter-rating" onclick="setFilter('rating',this)">Top Rated</div>
+      <div class="chip" id="filter-fast" onclick="setFilter('fast',this)">Fast Delivery</div>
+      <div class="chip" id="filter-offer" onclick="setFilter('offer',this)">Offers</div>
+    </div>
+
+    <!-- Restaurants -->
+    <div class="section-title">Restaurants Near You</div>
+    <div id="restaurants-list"></div>
+  </div>
+  <div class="bottomnav" id="bn-home">
+    <div class="bnav-item active" onclick="goScreen('home')">
+      <svg viewBox="0 0 24 24" fill="currentColor"><path d="M10 20v-6h4v6h5v-8h3L12 3 2 12h3v8z"/></svg>
+      <span>Home</span>
+    </div>
+    <div class="bnav-item" onclick="goScreen('search')">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/></svg>
+      <span>Search</span>
+    </div>
+    <div class="bnav-item" onclick="goScreen('orders')">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M9 5H7a2 2 0 00-2 2v12a2 2 0 002 2h10a2 2 0 002-2V7a2 2 0 00-2-2h-2"/><rect x="9" y="3" width="6" height="4" rx="1"/><path d="M9 12h6M9 16h4"/></svg>
+      <span>Orders</span>
+    </div>
+    <div class="bnav-item" onclick="goScreen('cart')">
+      <div style="position:relative;">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" width="22" height="22"><path d="M6 2L3 6v14a2 2 0 002 2h14a2 2 0 002-2V6l-3-4z"/><line x1="3" y1="6" x2="21" y2="6"/><path d="M16 10a4 4 0 01-8 0"/></svg>
+        <span class="badge" id="cart-badge2" style="position:absolute;top:-8px;right:-8px;display:none;font-size:9px;">0</span>
+      </div>
+      <span>Cart</span>
+    </div>
+    <div class="bnav-item" onclick="goScreen('profile')">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M20 21v-2a4 4 0 00-4-4H8a4 4 0 00-4 4v2"/><circle cx="12" cy="7" r="4"/></svg>
+      <span>Profile</span>
+    </div>
+  </div>
+</div>
+
+<!-- SEARCH SCREEN -->
+<div class="screen" id="screen-search">
+  <div class="topbar">
+    <div style="display:flex;gap:10px;align-items:center;">
+      <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="var(--text)" stroke-width="2" onclick="goScreen('home')" style="cursor:pointer;flex-shrink:0;"><path d="M19 12H5M12 19l-7-7 7-7"/></svg>
+      <div style="flex:1;display:flex;align-items:center;gap:8px;background:var(--bg);border-radius:8px;padding:10px 12px;">
+        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="var(--muted)" stroke-width="2"><circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/></svg>
+        <input id="search-input" placeholder="Search restaurants, dishes..." oninput="doSearch(this.value)" style="border:none;background:transparent;padding:0;font-size:14px;flex:1;">
+      </div>
+    </div>
+  </div>
+  <div class="scroll-area" style="padding:16px;">
+    <div id="search-results"></div>
+    <div id="search-suggestions">
+      <div style="font-size:14px;font-weight:700;color:var(--dark);margin-bottom:12px;">Popular Searches</div>
+      <div style="display:flex;flex-wrap:wrap;gap:8px;">
+        <div class="chip" onclick="quickSearch('Pizza')">Pizza</div>
+        <div class="chip" onclick="quickSearch('Biryani')">Biryani</div>
+        <div class="chip" onclick="quickSearch('Burger')">Burger</div>
+        <div class="chip" onclick="quickSearch('Paneer')">Paneer</div>
+        <div class="chip" onclick="quickSearch('Chinese')">Chinese</div>
+        <div class="chip" onclick="quickSearch('Momos')">Momos</div>
+        <div class="chip" onclick="quickSearch('Rolls')">Rolls</div>
+        <div class="chip" onclick="quickSearch('Dessert')">Dessert</div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- RESTAURANT SCREEN -->
+<div class="screen" id="screen-restaurant">
+  <div style="position:relative;">
+    <div id="rest-img" style="width:100%;height:200px;background:#f0f0f0;display:flex;align-items:center;justify-content:center;">
+      <svg width="60" height="60" viewBox="0 0 24 24" fill="none" stroke="#ccc" stroke-width="1.5"><path d="M18 8h1a4 4 0 010 8h-1"/><path d="M2 8h16v9a4 4 0 01-4 4H6a4 4 0 01-4-4V8z"/></svg>
+    </div>
+    <button onclick="goBack()" style="position:absolute;top:12px;left:12px;background:var(--white);border:none;border-radius:50%;width:36px;height:36px;display:flex;align-items:center;justify-content:center;cursor:pointer;box-shadow:0 2px 8px rgba(0,0,0,.15);">
+      <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="var(--text)" stroke-width="2.5"><path d="M19 12H5M12 19l-7-7 7-7"/></svg>
+    </button>
+    <button onclick="goScreen('cart')" style="position:absolute;top:12px;right:12px;background:var(--white);border:none;border-radius:50%;width:36px;height:36px;display:flex;align-items:center;justify-content:center;cursor:pointer;box-shadow:0 2px 8px rgba(0,0,0,.15);position:relative;">
+      <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="var(--text)" stroke-width="2"><path d="M6 2L3 6v14a2 2 0 002 2h14a2 2 0 002-2V6l-3-4z"/><line x1="3" y1="6" x2="21" y2="6"/><path d="M16 10a4 4 0 01-8 0"/></svg>
+    </button>
+  </div>
+  <div class="scroll-area">
+    <div style="background:var(--white);padding:16px;">
+      <h1 id="rest-name" style="font-size:22px;font-weight:800;color:var(--dark);"></h1>
+      <div id="rest-cuisine" style="font-size:13px;color:var(--muted);margin:4px 0 10px;"></div>
+      <div style="display:flex;gap:16px;align-items:center;margin-bottom:12px;">
+        <div style="display:flex;align-items:center;gap:4px;background:#f0faf2;padding:5px 10px;border-radius:6px;">
+          <svg width="14" height="14" viewBox="0 0 24 24" fill="#3ab54b"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/></svg>
+          <span id="rest-rating" style="font-size:13px;font-weight:800;color:#3ab54b;"></span>
+        </div>
+        <div style="font-size:13px;color:var(--muted);" id="rest-time">
+          <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="var(--muted)" stroke-width="2" style="vertical-align:middle;margin-right:3px;"><circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/></svg>
+          <span id="rest-time-val"></span>
+        </div>
+        <div style="font-size:13px;color:var(--muted);" id="rest-delivery">
+          <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="var(--muted)" stroke-width="2" style="vertical-align:middle;margin-right:3px;"><rect x="1" y="3" width="15" height="13"/><polygon points="16 8 20 8 23 11 23 16 16 16 16 8"/><circle cx="5.5" cy="18.5" r="2.5"/><circle cx="18.5" cy="18.5" r="2.5"/></svg>
+          <span id="rest-del-val"></span>
+        </div>
+      </div>
+      <div style="background:#fffbf0;border:1px solid #fcd34d;border-radius:8px;padding:10px 12px;display:flex;align-items:center;gap:8px;">
+        <svg width="16" height="16" viewBox="0 0 24 24" fill="#f59e0b"><path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"/></svg>
+        <span style="font-size:12px;font-weight:700;color:#92400e;" id="rest-offer"></span>
+      </div>
+    </div>
+
+    <div style="background:var(--bg);height:8px;"></div>
+
+    <!-- Menu filter tabs -->
+    <div style="background:var(--white);display:flex;gap:0;overflow-x:auto;border-bottom:1px solid var(--border);">
+      <div id="mtab-all" onclick="filterMenu('all')" style="padding:12px 16px;font-size:13px;font-weight:700;cursor:pointer;white-space:nowrap;border-bottom:2px solid var(--red);color:var(--red);">All</div>
+      <div id="mtab-veg" onclick="filterMenu('veg')" style="padding:12px 16px;font-size:13px;font-weight:600;cursor:pointer;white-space:nowrap;border-bottom:2px solid transparent;color:var(--muted);">Veg</div>
+      <div id="mtab-nonveg" onclick="filterMenu('nonveg')" style="padding:12px 16px;font-size:13px;font-weight:600;cursor:pointer;white-space:nowrap;border-bottom:2px solid transparent;color:var(--muted);">Non-Veg</div>
+      <div id="mtab-best" onclick="filterMenu('best')" style="padding:12px 16px;font-size:13px;font-weight:600;cursor:pointer;white-space:nowrap;border-bottom:2px solid transparent;color:var(--muted);">Bestsellers</div>
+    </div>
+
+    <div id="menu-list" style="background:var(--white);"></div>
+
+    <!-- Cart footer -->
+    <div id="cart-footer" style="display:none;position:sticky;bottom:0;padding:12px 16px;background:var(--white);border-top:1px solid var(--border);">
+      <button class="btn-red" onclick="goScreen('cart')">
+        <div style="display:flex;justify-content:space-between;align-items:center;">
+          <span id="cart-count-footer">0 items</span>
+          <span>View Cart</span>
+          <span id="cart-total-footer">Rs. 0</span>
+        </div>
+      </button>
+    </div>
+  </div>
+</div>
+
+<!-- CART SCREEN -->
+<div class="screen" id="screen-cart">
+  <div class="topbar">
+    <div style="display:flex;align-items:center;gap:12px;">
+      <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="var(--text)" stroke-width="2" onclick="goBack()" style="cursor:pointer;"><path d="M19 12H5M12 19l-7-7 7-7"/></svg>
+      <h2 style="font-size:18px;font-weight:800;">Cart</h2>
+    </div>
+  </div>
+  <div class="scroll-area" id="cart-content" style="padding:12px;"></div>
+</div>
+
+<!-- CHECKOUT SCREEN -->
+<div class="screen" id="screen-checkout">
+  <div class="topbar">
+    <div style="display:flex;align-items:center;gap:12px;">
+      <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="var(--text)" stroke-width="2" onclick="goBack()" style="cursor:pointer;"><path d="M19 12H5M12 19l-7-7 7-7"/></svg>
+      <h2 style="font-size:18px;font-weight:800;">Checkout</h2>
+    </div>
+  </div>
+  <div class="scroll-area" id="checkout-content" style="padding:12px;"></div>
+</div>
+
+<!-- ORDERS SCREEN -->
+<div class="screen" id="screen-orders">
+  <div class="topbar">
+    <h2 style="font-size:18px;font-weight:800;">Your Orders</h2>
+  </div>
+  <div class="scroll-area" id="orders-content" style="padding:12px;"></div>
+  <div class="bottomnav">
+    <div class="bnav-item" onclick="goScreen('home')"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M10 20v-6h4v6h5v-8h3L12 3 2 12h3v8z"/></svg><span>Home</span></div>
+    <div class="bnav-item" onclick="goScreen('search')"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/></svg><span>Search</span></div>
+    <div class="bnav-item active" onclick="goScreen('orders')"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M9 5H7a2 2 0 00-2 2v12a2 2 0 002 2h10a2 2 0 002-2V7a2 2 0 00-2-2h-2"/><rect x="9" y="3" width="6" height="4" rx="1"/><path d="M9 12h6M9 16h4"/></svg><span>Orders</span></div>
+    <div class="bnav-item" onclick="goScreen('cart')"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" width="22" height="22"><path d="M6 2L3 6v14a2 2 0 002 2h14a2 2 0 002-2V6l-3-4z"/><line x1="3" y1="6" x2="21" y2="6"/><path d="M16 10a4 4 0 01-8 0"/></svg><span>Cart</span></div>
+    <div class="bnav-item" onclick="goScreen('profile')"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M20 21v-2a4 4 0 00-4-4H8a4 4 0 00-4 4v2"/><circle cx="12" cy="7" r="4"/></svg><span>Profile</span></div>
+  </div>
+</div>
+
+<!-- PROFILE SCREEN -->
+<div class="screen" id="screen-profile">
+  <div class="topbar">
+    <h2 style="font-size:18px;font-weight:800;">Profile</h2>
+  </div>
+  <div class="scroll-area" style="padding:16px;">
+    <div style="background:var(--white);border-radius:12px;padding:20px;display:flex;align-items:center;gap:16px;margin-bottom:16px;">
+      <div style="width:64px;height:64px;border-radius:50%;background:var(--red);display:flex;align-items:center;justify-content:center;">
+        <svg width="32" height="32" viewBox="0 0 24 24" fill="none" stroke="white" stroke-width="2"><path d="M20 21v-2a4 4 0 00-4-4H8a4 4 0 00-4 4v2"/><circle cx="12" cy="7" r="4"/></svg>
+      </div>
+      <div>
+        <div style="font-size:18px;font-weight:800;color:var(--dark);">Sachin Kumar</div>
+        <div style="font-size:13px;color:var(--muted);">+91 98765 43210</div>
+        <div style="font-size:12px;color:var(--red);margin-top:4px;font-weight:600;">Edit Profile</div>
+      </div>
+    </div>
+
+    <div style="background:var(--white);border-radius:12px;margin-bottom:16px;overflow:hidden;">
+      <div class="section-title" style="padding-bottom:4px;">Account</div>
+      <div class="divider"></div>
+      <div id="prof-orders" onclick="goScreen('orders')" style="display:flex;align-items:center;gap:12px;padding:14px 16px;cursor:pointer;border-bottom:1px solid var(--border);">
+        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="var(--text)" stroke-width="2"><path d="M9 5H7a2 2 0 00-2 2v12a2 2 0 002 2h10a2 2 0 002-2V7a2 2 0 00-2-2h-2"/><rect x="9" y="3" width="6" height="4" rx="1"/></svg>
+        <span style="font-size:14px;font-weight:600;">Your Orders</span>
+        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="var(--muted)" stroke-width="2" style="margin-left:auto;"><polyline points="9 18 15 12 9 6"/></svg>
+      </div>
+      <div onclick="goScreen('address')" style="display:flex;align-items:center;gap:12px;padding:14px 16px;cursor:pointer;border-bottom:1px solid var(--border);">
+        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="var(--text)" stroke-width="2"><path d="M21 10c0 7-9 13-9 13S3 17 3 10a9 9 0 0118 0z"/><circle cx="12" cy="10" r="3"/></svg>
+        <span style="font-size:14px;font-weight:600;">Saved Addresses</span>
+        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="var(--muted)" stroke-width="2" style="margin-left:auto;"><polyline points="9 18 15 12 9 6"/></svg>
+      </div>
+      <div onclick="goScreen('payments')" style="display:flex;align-items:center;gap:12px;padding:14px 16px;cursor:pointer;border-bottom:1px solid var(--border);">
+        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="var(--text)" stroke-width="2"><rect x="1" y="4" width="22" height="16" rx="2" ry="2"/><line x1="1" y1="10" x2="23" y2="10"/></svg>
+        <span style="font-size:14px;font-weight:600;">Payment Methods</span>
+        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="var(--muted)" stroke-width="2" style="margin-left:auto;"><polyline points="9 18 15 12 9 6"/></svg>
+      </div>
+      <div style="display:flex;align-items:center;gap:12px;padding:14px 16px;cursor:pointer;">
+        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="var(--text)" stroke-width="2"><circle cx="12" cy="12" r="3"/><path d="M19.07 4.93l-1.41 1.41M4.93 4.93l1.41 1.41M19.07 19.07l-1.41-1.41M4.93 19.07l1.41-1.41M12 2v2m0 18v-2m10-8h-2M4 12H2"/></svg>
+        <span style="font-size:14px;font-weight:600;">Settings</span>
+        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="var(--muted)" stroke-width="2" style="margin-left:auto;"><polyline points="9 18 15 12 9 6"/></svg>
+      </div>
+    </div>
+
+    <div style="background:var(--white);border-radius:12px;padding:16px;text-align:center;">
+      <div style="display:flex;align-items:center;justify-content:center;gap:6px;margin-bottom:8px;">
+        <svg width="20" height="20" viewBox="0 0 24 24" fill="var(--red)"><path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"/></svg>
+        <span style="font-size:15px;font-weight:800;color:var(--dark);">Sachin Food Gold</span>
+      </div>
+      <div style="font-size:12px;color:var(--muted);margin-bottom:12px;">Get free delivery on every order</div>
+      <button class="btn-red" style="padding:10px;">Upgrade to Gold</button>
+    </div>
+  </div>
+  <div class="bottomnav">
+    <div class="bnav-item" onclick="goScreen('home')"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M10 20v-6h4v6h5v-8h3L12 3 2 12h3v8z"/></svg><span>Home</span></div>
+    <div class="bnav-item" onclick="goScreen('search')"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/></svg><span>Search</span></div>
+    <div class="bnav-item" onclick="goScreen('orders')"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M9 5H7a2 2 0 00-2 2v12a2 2 0 002 2h10a2 2 0 002-2V7a2 2 0 00-2-2h-2"/><rect x="9" y="3" width="6" height="4" rx="1"/></svg><span>Orders</span></div>
+    <div class="bnav-item" onclick="goScreen('cart')"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" width="22" height="22"><path d="M6 2L3 6v14a2 2 0 002 2h14a2 2 0 002-2V6l-3-4z"/><line x1="3" y1="6" x2="21" y2="6"/><path d="M16 10a4 4 0 01-8 0"/></svg><span>Cart</span></div>
+    <div class="bnav-item active"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M20 21v-2a4 4 0 00-4-4H8a4 4 0 00-4 4v2"/><circle cx="12" cy="7" r="4"/></svg><span>Profile</span></div>
+  </div>
+</div>
+
+<!-- ORDER TRACKING SCREEN -->
+<div class="screen" id="screen-tracking">
+  <div class="topbar">
+    <div style="display:flex;align-items:center;gap:12px;">
+      <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="var(--text)" stroke-width="2" onclick="goScreen('orders')" style="cursor:pointer;"><path d="M19 12H5M12 19l-7-7 7-7"/></svg>
+      <h2 style="font-size:18px;font-weight:800;">Order Tracking</h2>
+    </div>
+  </div>
+  <div class="scroll-area" id="tracking-content" style="padding:16px;"></div>
+</div>
+
+<!-- ADDRESS SCREEN -->
+<div class="screen" id="screen-address">
+  <div class="topbar">
+    <div style="display:flex;align-items:center;gap:12px;">
+      <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="var(--text)" stroke-width="2" onclick="goBack()" style="cursor:pointer;"><path d="M19 12H5M12 19l-7-7 7-7"/></svg>
+      <h2 style="font-size:18px;font-weight:800;">Saved Addresses</h2>
+    </div>
+  </div>
+  <div class="scroll-area" style="padding:16px;">
+    <div style="background:var(--white);border-radius:12px;padding:16px;margin-bottom:12px;">
+      <div style="display:flex;align-items:flex-start;gap:12px;">
+        <div style="width:36px;height:36px;background:var(--red-light);border-radius:8px;display:flex;align-items:center;justify-content:center;flex-shrink:0;">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="var(--red)" stroke-width="2"><path d="M3 9l9-7 9 7v11a2 2 0 01-2 2H5a2 2 0 01-2-2z"/><polyline points="9 22 9 12 15 12 15 22"/></svg>
+        </div>
+        <div style="flex:1;">
+          <div style="font-size:14px;font-weight:800;color:var(--dark);">Home</div>
+          <div style="font-size:13px;color:var(--muted);margin-top:2px;">Russell Chowk, Near Civil Hospital, Jabalpur - 482001</div>
+        </div>
+        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="var(--muted)" stroke-width="2"><path d="M11 4H4a2 2 0 00-2 2v14a2 2 0 002 2h14a2 2 0 002-2v-7"/><path d="M18.5 2.5a2.121 2.121 0 013 3L12 15l-4 1 1-4 9.5-9.5z"/></svg>
+      </div>
+    </div>
+    <div style="background:var(--white);border-radius:12px;padding:16px;margin-bottom:12px;">
+      <div style="display:flex;align-items:flex-start;gap:12px;">
+        <div style="width:36px;height:36px;background:#f0f0ff;border-radius:8px;display:flex;align-items:center;justify-content:center;flex-shrink:0;">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#7c3aed" stroke-width="2"><rect x="2" y="7" width="20" height="14" rx="2" ry="2"/><path d="M16 21V5a2 2 0 00-2-2h-4a2 2 0 00-2 2v16"/></svg>
+        </div>
+        <div style="flex:1;">
+          <div style="font-size:14px;font-weight:800;color:var(--dark);">Work</div>
+          <div style="font-size:13px;color:var(--muted);margin-top:2px;">IT Park, Dumna Road, Jabalpur - 482005</div>
+        </div>
+        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="var(--muted)" stroke-width="2"><path d="M11 4H4a2 2 0 00-2 2v14a2 2 0 002 2h14a2 2 0 002-2v-7"/><path d="M18.5 2.5a2.121 2.121 0 013 3L12 15l-4 1 1-4 9.5-9.5z"/></svg>
+      </div>
+    </div>
+    <button class="btn-outline" style="display:flex;align-items:center;justify-content:center;gap:8px;">
+      <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="var(--red)" stroke-width="2.5"><line x1="12" y1="5" x2="12" y2="19"/><line x1="5" y1="12" x2="19" y2="12"/></svg>
+      Add New Address
+    </button>
+  </div>
+</div>
+
+<!-- PAYMENTS SCREEN -->
+<div class="screen" id="screen-payments">
+  <div class="topbar">
+    <div style="display:flex;align-items:center;gap:12px;">
+      <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="var(--text)" stroke-width="2" onclick="goBack()" style="cursor:pointer;"><path d="M19 12H5M12 19l-7-7 7-7"/></svg>
+      <h2 style="font-size:18px;font-weight:800;">Payment Methods</h2>
+    </div>
+  </div>
+  <div class="scroll-area" style="padding:16px;">
+    <div class="section-title" style="padding:0 0 12px;">Saved Cards</div>
+    <div style="background:var(--white);border-radius:12px;padding:16px;margin-bottom:12px;display:flex;align-items:center;gap:12px;">
+      <div style="width:48px;height:32px;background:linear-gradient(135deg,#1a1f71,#0070ba);border-radius:6px;display:flex;align-items:center;justify-content:center;">
+        <svg width="28" height="20" viewBox="0 0 48 32" fill="none"><rect width="48" height="32" rx="4" fill="#1a1f71"/><text x="4" y="22" font-size="12" fill="white" font-weight="bold">VISA</text></svg>
+      </div>
+      <div style="flex:1;">
+        <div style="font-size:13px;font-weight:700;">**** **** **** 4242</div>
+        <div style="font-size:11px;color:var(--muted);">Expires 12/27</div>
+      </div>
+      <div style="width:10px;height:10px;border-radius:50%;background:var(--green);"></div>
+    </div>
+    <div class="section-title" style="padding:12px 0;">UPI</div>
+    <div style="background:var(--white);border-radius:12px;padding:16px;margin-bottom:12px;display:flex;align-items:center;gap:12px;">
+      <div style="width:36px;height:36px;background:#7c3aed;border-radius:8px;display:flex;align-items:center;justify-content:center;">
+        <span style="font-size:11px;font-weight:900;color:white;">UPI</span>
+      </div>
+      <div style="flex:1;">
+        <div style="font-size:13px;font-weight:700;">sachin@okaxis</div>
+        <div style="font-size:11px;color:var(--muted);">PhonePe</div>
+      </div>
+      <div style="width:10px;height:10px;border-radius:50%;background:var(--green);"></div>
+    </div>
+    <button class="btn-outline" style="display:flex;align-items:center;justify-content:center;gap:8px;">
+      <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="var(--red)" stroke-width="2.5"><line x1="12" y1="5" x2="12" y2="19"/><line x1="5" y1="12" x2="19" y2="12"/></svg>
+      Add Payment Method
+    </button>
+  </div>
+</div>
+
+<script>
+const restaurants=[
+  {id:1,name:"Spice Route Kitchen",cuisine:"North Indian, Mughlai, Biryani",rating:4.3,time:"30-35 min",delivery:"Free Delivery",offer:"20% OFF up to Rs.100",veg:false,cat:["Biryani"],bg:"#fef3c7",icon:"#f59e0b",
+   menu:[
+    {id:101,name:"Chicken Biryani",desc:"Aromatic basmati rice with tender chicken pieces",price:220,veg:false,best:true},
+    {id:102,name:"Mutton Biryani",desc:"Slow-cooked mutton with fragrant spices",price:280,veg:false,best:true},
+    {id:103,name:"Veg Biryani",desc:"Garden fresh vegetables with basmati rice",price:160,veg:true,best:false},
+    {id:104,name:"Paneer Butter Masala",desc:"Cottage cheese in rich tomato gravy",price:180,veg:true,best:false},
+    {id:105,name:"Dal Makhani",desc:"Black lentils slow-cooked overnight",price:140,veg:true,best:true},
+    {id:106,name:"Butter Naan",desc:"Tandoor baked bread with butter",price:40,veg:true,best:false},
+    {id:107,name:"Raita",desc:"Chilled yogurt with cucumber",price:50,veg:true,best:false},
+   ]},
+  {id:2,name:"Pizza Palace",cuisine:"Pizza, Italian, Pasta",rating:4.1,time:"25-30 min",delivery:"Rs. 30 delivery",offer:"Buy 1 Get 1 Free on Large Pizza",veg:false,cat:["Pizza"],bg:"#fee2e2",icon:"#ef4444",
+   menu:[
+    {id:201,name:"Margherita Pizza",desc:"Classic tomato sauce with fresh mozzarella",price:249,veg:true,best:true},
+    {id:202,name:"Chicken BBQ Pizza",desc:"Smoky BBQ base with grilled chicken",price:349,veg:false,best:true},
+    {id:203,name:"Paneer Tikka Pizza",desc:"Tandoori paneer with bell peppers",price:299,veg:true,best:false},
+    {id:204,name:"Farm Fresh Veggie",desc:"Loaded with seasonal vegetables",price:269,veg:true,best:false},
+    {id:205,name:"Penne Arrabbiata",desc:"Spicy tomato sauce pasta",price:189,veg:true,best:false},
+    {id:206,name:"Garlic Bread",desc:"Crispy bread with herb butter",price:89,veg:true,best:false},
+   ]},
+  {id:3,name:"Burger Barn",cuisine:"Burgers, Fast Food, Wraps",rating:4.4,time:"20-25 min",delivery:"Free Delivery",offer:"30% OFF on first order",veg:false,cat:["Burger","Rolls"],bg:"#dcfce7",icon:"#16a34a",
+   menu:[
+    {id:301,name:"Classic Chicken Burger",desc:"Crispy chicken patty with lettuce and mayo",price:149,veg:false,best:true},
+    {id:302,name:"Veggie Delight Burger",desc:"Aloo tikki with fresh veggies",price:99,veg:true,best:false},
+    {id:303,name:"Double Patty Smash",desc:"Double beef patty with special sauce",price:229,veg:false,best:true},
+    {id:304,name:"Chicken Wrap",desc:"Grilled chicken in tortilla wrap",price:129,veg:false,best:false},
+    {id:305,name:"French Fries",desc:"Crispy golden fries with seasoning",price:69,veg:true,best:true},
+    {id:306,name:"Chocolate Shake",desc:"Thick creamy chocolate milkshake",price:99,veg:true,best:false},
+   ]},
+  {id:4,name:"Dragon Wok",cuisine:"Chinese, Thai, Asian",rating:4.2,time:"35-40 min",delivery:"Rs. 40 delivery",offer:"15% OFF on orders above Rs.399",veg:false,cat:["Chinese"],bg:"#f0f9ff",icon:"#0284c7",
+   menu:[
+    {id:401,name:"Veg Fried Rice",desc:"Wok-tossed rice with fresh vegetables",price:159,veg:true,best:false},
+    {id:402,name:"Chicken Fried Rice",desc:"Smoky fried rice with tender chicken",price:189,veg:false,best:true},
+    {id:403,name:"Veg Hakka Noodles",desc:"Stir-fried noodles with vegetables",price:149,veg:true,best:true},
+    {id:404,name:"Chilli Chicken",desc:"Crispy chicken in spicy chilli sauce",price:219,veg:false,best:true},
+    {id:405,name:"Manchurian Gravy",desc:"Fried balls in tangy Manchurian sauce",price:179,veg:true,best:false},
+    {id:406,name:"Dimsums (8pcs)",desc:"Steamed momos with chilli oil",price:139,veg:true,best:false},
+   ]},
+  {id:5,name:"South Spice",cuisine:"South Indian, Dosa, Idli",rating:4.5,time:"20-30 min",delivery:"Free Delivery",offer:"Flat Rs.50 OFF",veg:true,cat:["South Indian"],bg:"#fdf4ff",icon:"#9333ea",
+   menu:[
+    {id:501,name:"Masala Dosa",desc:"Crispy dosa with spiced potato filling",price:89,veg:true,best:true},
+    {id:502,name:"Idli Sambar",desc:"Soft idlis with piping hot sambar",price:69,veg:true,best:false},
+    {id:503,name:"Uttapam",desc:"Thick rice pancake with onion tomato",price:79,veg:true,best:false},
+    {id:504,name:"Medu Vada",desc:"Crispy lentil donuts with chutney",price:59,veg:true,best:true},
+    {id:505,name:"Curd Rice",desc:"Cooling curd rice with tempering",price:79,veg:true,best:false},
+    {id:506,name:"Coconut Chutney",desc:"Fresh coconut with green chilli",price:20,veg:true,best:false},
+   ]},
+  {id:6,name:"Sweet Cravings",cuisine:"Desserts, Ice Cream, Sweets",rating:4.6,time:"15-20 min",delivery:"Free Delivery",offer:"Free Gulab Jamun on orders above Rs.199",veg:true,cat:["Dessert"],bg:"#fff1f2",icon:"#e11d48",
+   menu:[
+    {id:601,name:"Gulab Jamun (4pcs)",desc:"Soft khoya balls in sugar syrup",price:79,veg:true,best:true},
+    {id:602,name:"Chocolate Lava Cake",desc:"Warm cake with gooey chocolate center",price:129,veg:true,best:true},
+    {id:603,name:"Mango Kulfi",desc:"Traditional mango frozen dessert",price:89,veg:true,best:false},
+    {id:604,name:"Rasmalai (2pcs)",desc:"Soft cottage cheese in saffron milk",price:99,veg:true,best:false},
+    {id:605,name:"Chocolate Truffle Cake",desc:"Rich dark chocolate layered cake",price:149,veg:true,best:false},
+   ]},
+];
+
+let cart={};
+let currentRestaurant=null;
+let screenStack=[];
+let menuFilter='all';
+let catFilter='all';
+let homeFilter='all';
+let placedOrders=JSON.parse(localStorage.getItem('sf_orders')||'[]');
+let cartRestId=null;
+
+function goScreen(name){
+  screenStack.push(getCurrentScreen());
+  showScreen(name);
+}
+function goBack(){
+  const prev=screenStack.pop();
+  if(prev) showScreen(prev); else showScreen('home');
+}
+function getCurrentScreen(){
+  const s=document.querySelector('.screen.active');
+  return s?s.id.replace('screen-',''):null;
+}
+function showScreen(name){
+  document.querySelectorAll('.screen').forEach(s=>s.classList.remove('active'));
+  const sc=document.getElementById('screen-'+name);
+  if(sc){sc.classList.add('active');sc.scrollTop=0;}
+  if(name==='cart') renderCart();
+  if(name==='checkout') renderCheckout();
+  if(name==='orders') renderOrders();
+  if(name==='tracking') renderTracking();
+}
+
+function showToast(msg){
+  const t=document.getElementById('toast');
+  t.textContent=msg;t.classList.add('show');
+  setTimeout(()=>t.classList.remove('show'),2500);
+}
+
+function getCartTotal(){
+  let t=0;
+  Object.entries(cart).forEach(([k,v])=>{
+    const [rid,mid]=k.split(':').map(Number);
+    const r=restaurants.find(r=>r.id===rid);
+    if(r){const m=r.menu.find(i=>i.id===mid);if(m)t+=m.price*v;}
+  });
+  return t;
+}
+function getCartCount(){
+  return Object.values(cart).reduce((a,b)=>a+b,0);
+}
+function updateCartBadge(){
+  const c=getCartCount();
+  ['cart-badge','cart-badge2'].forEach(id=>{
+    const el=document.getElementById(id);
+    if(el){el.textContent=c;el.style.display=c>0?'inline-block':'none';}
+  });
+}
+function updateCartFooter(){
+  const footer=document.getElementById('cart-footer');
+  if(!footer)return;
+  const c=getCartCount();
+  if(c>0 && currentRestaurant){
+    footer.style.display='block';
+    document.getElementById('cart-count-footer').textContent=c+' item'+(c>1?'s':'');
+    document.getElementById('cart-total-footer').textContent='Rs. '+getCartTotal();
+  } else {
+    footer.style.display='none';
+  }
+}
+
+function addToCart(restId,itemId){
+  const key=restId+':'+itemId;
+  if(cartRestId && cartRestId!==restId && getCartCount()>0){
+    if(!confirm('You have items from another restaurant. Clear and add new item?'))return;
+    cart={};cartRestId=null;
+  }
+  cartRestId=restId;
+  cart[key]=(cart[key]||0)+1;
+  updateCartBadge();updateCartFooter();
+  showToast('Item added to cart');
+}
+function removeFromCart(restId,itemId){
+  const key=restId+':'+itemId;
+  if(cart[key]){
+    cart[key]--;
+    if(cart[key]===0){delete cart[key];if(Object.keys(cart).length===0)cartRestId=null;}
+  }
+  updateCartBadge();updateCartFooter();
+}
+function getQty(restId,itemId){
+  return cart[restId+':'+itemId]||0;
+}
+
+function renderRestaurantList(list){
+  const el=document.getElementById('restaurants-list');
+  if(!el)return;
+  if(list.length===0){el.innerHTML='<div style="text-align:center;padding:40px;color:var(--muted);font-size:14px;">No restaurants found</div>';return;}
+  el.innerHTML=list.map(r=>`
+    <div class="card" onclick="openRestaurant(${r.id})" style="cursor:pointer;">
+      <div style="height:160px;background:${r.bg};display:flex;align-items:center;justify-content:center;position:relative;">
+        <svg width="70" height="70" viewBox="0 0 24 24" fill="none" stroke="${r.icon}" stroke-width="1">
+          <path d="M18 8h1a4 4 0 010 8h-1"/><path d="M2 8h16v9a4 4 0 01-4 4H6a4 4 0 01-4-4V8z"/>
+          <line x1="6" y1="1" x2="6" y2="4"/><line x1="10" y1="1" x2="10" y2="4"/><line x1="14" y1="1" x2="14" y2="4"/>
+        </svg>
+        ${r.offer?`<div style="position:absolute;bottom:0;left:0;right:0;background:rgba(0,0,0,.55);color:white;font-size:11px;font-weight:700;padding:6px 12px;">${r.offer}</div>`:''}
+        ${r.veg?`<div style="position:absolute;top:10px;right:10px;background:var(--green);color:white;font-size:10px;font-weight:700;padding:3px 8px;border-radius:4px;">PURE VEG</div>`:''}
+      </div>
+      <div style="padding:12px;">
+        <div style="display:flex;justify-content:space-between;align-items:flex-start;">
+          <div style="font-size:16px;font-weight:800;color:var(--dark);">${r.name}</div>
+          <div style="display:flex;align-items:center;gap:3px;background:#f0faf2;padding:4px 8px;border-radius:5px;">
+            <svg width="12" height="12" viewBox="0 0 24 24" fill="#3ab54b"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/></svg>
+            <span style="font-size:12px;font-weight:800;color:#3ab54b;">${r.rating}</span>
+          </div>
+        </div>
+        <div style="font-size:12px;color:var(--muted);margin:4px 0;">${r.cuisine}</div>
+        <div style="display:flex;gap:12px;font-size:12px;color:var(--muted);margin-top:6px;">
+          <span>
+            <svg width="11" height="11" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" style="vertical-align:middle;margin-right:2px;"><circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/></svg>
+            ${r.time}
+          </span>
+          <span>
+            <svg width="11" height="11" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" style="vertical-align:middle;margin-right:2px;"><rect x="1" y="3" width="15" height="13"/><polygon points="16 8 20 8 23 11 23 16 16 16 16 8"/></svg>
+            ${r.delivery}
+          </span>
+        </div>
+      </div>
+    </div>
+  `).join('');
+}
+
+function openRestaurant(id){
+  currentRestaurant=restaurants.find(r=>r.id===id);
+  if(!currentRestaurant)return;
+  document.getElementById('rest-name').textContent=currentRestaurant.name;
+  document.getElementById('rest-cuisine').textContent=currentRestaurant.cuisine;
+  document.getElementById('rest-rating').textContent=currentRestaurant.rating;
+  document.getElementById('rest-time-val').textContent=currentRestaurant.time;
+  document.getElementById('rest-del-val').textContent=currentRestaurant.delivery;
+  document.getElementById('rest-offer').textContent=currentRestaurant.offer||'Top Rated Restaurant';
+  menuFilter='all';
+  setMenuTab('all');
+  renderMenu();
+  updateCartFooter();
+  goScreen('restaurant');
+}
+
+function renderMenu(){
+  const r=currentRestaurant;
+  if(!r)return;
+  let items=r.menu;
+  if(menuFilter==='veg') items=items.filter(i=>i.veg);
+  else if(menuFilter==='nonveg') items=items.filter(i=>!i.veg);
+  else if(menuFilter==='best') items=items.filter(i=>i.best);
+  const el=document.getElementById('menu-list');
+  if(!el)return;
+  el.innerHTML=`<div style="padding:0 16px 80px;">
+    ${items.map(item=>{
+      const qty=getQty(r.id,item.id);
+      return `<div style="display:flex;align-items:flex-start;gap:12px;padding:16px 0;border-bottom:1px solid var(--border);">
+        <div style="flex:1;">
+          <div style="display:flex;align-items:center;gap:6px;margin-bottom:4px;">
+            <div style="width:14px;height:14px;border:2px solid ${item.veg?'#3ab54b':'#e23744'};display:flex;align-items:center;justify-content:center;flex-shrink:0;">
+              <div style="width:7px;height:7px;border-radius:50%;background:${item.veg?'#3ab54b':'#e23744'};"></div>
+            </div>
+            ${item.best?`<span class="tag">Bestseller</span>`:''}
+          </div>
+          <div style="font-size:14px;font-weight:700;color:var(--dark);margin-bottom:3px;">${item.name}</div>
+          <div style="font-size:12px;color:var(--muted);line-height:1.4;margin-bottom:6px;">${item.desc}</div>
+          <div style="font-size:15px;font-weight:800;color:var(--dark);">Rs. ${item.price}</div>
+        </div>
+        <div style="display:flex;flex-direction:column;align-items:center;gap:6px;flex-shrink:0;">
+          <div style="width:70px;height:70px;border-radius:10px;background:#f5f5f5;display:flex;align-items:center;justify-content:center;">
+            <svg width="32" height="32" viewBox="0 0 24 24" fill="none" stroke="#ccc" stroke-width="1.5"><path d="M18 8h1a4 4 0 010 8h-1"/><path d="M2 8h16v9a4 4 0 01-4 4H6a4 4 0 01-4-4V8z"/></svg>
+          </div>
+          ${qty===0
+            ?`<button class="add-btn" onclick="event.stopPropagation();addToCart(${r.id},${item.id})">ADD</button>`
+            :`<div class="qty-ctrl">
+              <button class="qty-btn" onclick="event.stopPropagation();removeFromCart(${r.id},${item.id})">-</button>
+              <span class="qty-num">${qty}</span>
+              <button class="qty-btn" onclick="event.stopPropagation();addToCart(${r.id},${item.id})">+</button>
+            </div>`
+          }
+        </div>
+      </div>`;
+    }).join('')}
+  </div>`;
+}
+
+function setMenuTab(tab){
+  menuFilter=tab;
+  ['all','veg','nonveg','best'].forEach(t=>{
+    const el=document.getElementById('mtab-'+t);
+    if(el){
+      el.style.borderBottomColor=t===tab?'var(--red)':'transparent';
+      el.style.color=t===tab?'var(--red)':'var(--muted)';
+      el.style.fontWeight=t===tab?'700':'600';
+    }
+  });
+}
+function filterMenu(tab){setMenuTab(tab);renderMenu();}
+
+function renderCart(){
+  const el=document.getElementById('cart-content');
+  if(!el)return;
+  const keys=Object.keys(cart).filter(k=>cart[k]>0);
+  if(keys.length===0){
+    el.innerHTML=`<div style="display:flex;flex-direction:column;align-items:center;justify-content:center;padding:60px 20px;text-align:center;">
+      <svg width="80" height="80" viewBox="0 0 24 24" fill="none" stroke="#ddd" stroke-width="1.5"><path d="M6 2L3 6v14a2 2 0 002 2h14a2 2 0 002-2V6l-3-4z"/><line x1="3" y1="6" x2="21" y2="6"/><path d="M16 10a4 4 0 01-8 0"/></svg>
+      <div style="font-size:18px;font-weight:800;color:var(--dark);margin-top:16px;">Your cart is empty</div>
+      <div style="font-size:13px;color:var(--muted);margin-top:6px;margin-bottom:24px;">Add items from a restaurant to continue</div>
+      <button class="btn-red" style="max-width:200px;" onclick="goScreen('home')">Browse Restaurants</button>
+    </div>`;
+    return;
+  }
+  let subtotal=0;
+  const itemsHtml=keys.map(k=>{
+    const [rid,mid]=k.split(':').map(Number);
+    const r=restaurants.find(r=>r.id===rid);
+    const m=r?r.menu.find(i=>i.id===mid):null;
+    if(!m)return '';
+    const qty=cart[k];
+    subtotal+=m.price*qty;
+    return `<div style="display:flex;align-items:center;gap:12px;padding:14px 0;border-bottom:1px solid var(--border);">
+      <div style="width:14px;height:14px;border:2px solid ${m.veg?'#3ab54b':'#e23744'};display:flex;align-items:center;justify-content:center;flex-shrink:0;">
+        <div style="width:7px;height:7px;border-radius:50%;background:${m.veg?'#3ab54b':'#e23744'};"></div>
+      </div>
+      <div style="flex:1;">
+        <div style="font-size:14px;font-weight:700;color:var(--dark);">${m.name}</div>
+        <div style="font-size:13px;color:var(--muted);">Rs. ${m.price} each</div>
+      </div>
+      <div class="qty-ctrl">
+        <button class="qty-btn" onclick="removeFromCart(${rid},${mid});renderCart();">-</button>
+        <span class="qty-num">${qty}</span>
+        <button class="qty-btn" onclick="addToCart(${rid},${mid});renderCart();">+</button>
+      </div>
+      <div style="font-size:14px;font-weight:700;min-width:60px;text-align:right;">Rs. ${m.price*qty}</div>
+    </div>`;
+  }).join('');
+
+  const delivery=subtotal>300?0:30;
+  const tax=Math.round(subtotal*0.05);
+  const total=subtotal+delivery+tax;
+  const r=cartRestId?restaurants.find(r=>r.id===cartRestId):null;
+
+  el.innerHTML=`
+    <div style="background:var(--white);border-radius:12px;padding:16px;margin-bottom:12px;">
+      <div style="display:flex;align-items:center;gap:8px;margin-bottom:12px;padding-bottom:12px;border-bottom:1px solid var(--border);">
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="var(--text)" stroke-width="2"><path d="M18 8h1a4 4 0 010 8h-1"/><path d="M2 8h16v9a4 4 0 01-4 4H6a4 4 0 01-4-4V8z"/></svg>
+        <span style="font-size:15px;font-weight:800;">${r?r.name:'Restaurant'}</span>
+      </div>
+      ${itemsHtml}
+    </div>
+    <div style="background:#fffbf0;border-radius:12px;padding:14px;margin-bottom:12px;display:flex;align-items:center;gap:10px;">
+      <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#f59e0b" stroke-width="2"><path d="M20.59 13.41l-7.17 7.17a2 2 0 01-2.83 0L2 12V2h10l8.59 8.59a2 2 0 010 2.82z"/><line x1="7" y1="7" x2="7.01" y2="7"/></svg>
+      <div style="flex:1;">
+        <div style="font-size:13px;font-weight:700;">Apply Coupon</div>
+        <div style="font-size:11px;color:var(--muted);">Save more with coupons</div>
+      </div>
+      <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="var(--muted)" stroke-width="2"><polyline points="9 18 15 12 9 6"/></svg>
+    </div>
+    <div style="background:var(--white);border-radius:12px;padding:16px;margin-bottom:16px;">
+      <div style="font-size:15px;font-weight:800;margin-bottom:12px;">Bill Details</div>
+      <div style="display:flex;justify-content:space-between;font-size:13px;margin-bottom:8px;">
+        <span style="color:var(--muted);">Item Total</span><span style="font-weight:600;">Rs. ${subtotal}</span>
+      </div>
+      <div style="display:flex;justify-content:space-between;font-size:13px;margin-bottom:8px;">
+        <span style="color:var(--muted);">Delivery Fee${subtotal>300?' (Free)':''}</span>
+        <span style="font-weight:600;color:${delivery===0?'var(--green)':'var(--text)'};">${delivery===0?'FREE':'Rs. '+delivery}</span>
+      </div>
+      <div style="display:flex;justify-content:space-between;font-size:13px;margin-bottom:12px;">
+        <span style="color:var(--muted);">GST & Charges</span><span style="font-weight:600;">Rs. ${tax}</span>
+      </div>
+      <div style="border-top:1px dashed var(--border);padding-top:12px;display:flex;justify-content:space-between;font-size:15px;font-weight:800;">
+        <span>To Pay</span><span>Rs. ${total}</span>
+      </div>
+    </div>
+    <button class="btn-red" onclick="goScreen('checkout')">Proceed to Checkout</button>
+    <div style="height:16px;"></div>`;
+}
+
+function renderCheckout(){
+  const el=document.getElementById('checkout-content');
+  if(!el)return;
+  const subtotal=getCartTotal();
+  const delivery=subtotal>300?0:30;
+  const tax=Math.round(subtotal*0.05);
+  const total=subtotal+delivery+tax;
+  el.innerHTML=`
+    <div style="background:var(--white);border-radius:12px;padding:16px;margin-bottom:12px;">
+      <div style="font-size:15px;font-weight:800;margin-bottom:12px;display:flex;align-items:center;gap:8px;">
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="var(--red)" stroke-width="2"><path d="M21 10c0 7-9 13-9 13S3 17 3 10a9 9 0 0118 0z"/><circle cx="12" cy="10" r="3"/></svg>
+        Delivery Address
+      </div>
+      <div style="font-size:13px;font-weight:700;color:var(--dark);">Home</div>
+      <div style="font-size:12px;color:var(--muted);margin-top:3px;">Russell Chowk, Near Civil Hospital, Jabalpur - 482001</div>
+      <div style="font-size:12px;color:var(--red);font-weight:700;margin-top:8px;cursor:pointer;" onclick="goScreen('address')">Change Address</div>
+    </div>
+    <div style="background:var(--white);border-radius:12px;padding:16px;margin-bottom:12px;">
+      <div style="font-size:15px;font-weight:800;margin-bottom:12px;display:flex;align-items:center;gap:8px;">
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="var(--red)" stroke-width="2"><rect x="1" y="4" width="22" height="16" rx="2" ry="2"/><line x1="1" y1="10" x2="23" y2="10"/></svg>
+        Payment Method
+      </div>
+      <div style="display:flex;gap:10px;flex-wrap:wrap;">
+        <div id="pm-upi" onclick="selectPM('upi')" style="border:2px solid var(--red);border-radius:8px;padding:10px 14px;font-size:13px;font-weight:700;cursor:pointer;background:var(--red-light);color:var(--red);">UPI</div>
+        <div id="pm-card" onclick="selectPM('card')" style="border:1.5px solid var(--border);border-radius:8px;padding:10px 14px;font-size:13px;font-weight:600;cursor:pointer;color:var(--text);">Card</div>
+        <div id="pm-cod" onclick="selectPM('cod')" style="border:1.5px solid var(--border);border-radius:8px;padding:10px 14px;font-size:13px;font-weight:600;cursor:pointer;color:var(--text);">Cash</div>
+        <div id="pm-wallet" onclick="selectPM('wallet')" style="border:1.5px solid var(--border);border-radius:8px;padding:10px 14px;font-size:13px;font-weight:600;cursor:pointer;color:var(--text);">Wallet</div>
+      </div>
+    </div>
+    <div style="background:var(--white);border-radius:12px;padding:16px;margin-bottom:16px;">
+      <div style="font-size:15px;font-weight:800;margin-bottom:12px;">Order Summary</div>
+      <div style="display:flex;justify-content:space-between;font-size:13px;margin-bottom:8px;"><span style="color:var(--muted);">Item Total</span><span style="font-weight:600;">Rs. ${subtotal}</span></div>
+      <div style="display:flex;justify-content:space-between;font-size:13px;margin-bottom:8px;"><span style="color:var(--muted);">Delivery</span><span style="font-weight:600;color:${delivery===0?'var(--green)':'var(--text)'};">${delivery===0?'FREE':'Rs. '+delivery}</span></div>
+      <div style="display:flex;justify-content:space-between;font-size:13px;margin-bottom:12px;"><span style="color:var(--muted);">Tax</span><span style="font-weight:600;">Rs. ${tax}</span></div>
+      <div style="border-top:1px dashed var(--border);padding-top:12px;display:flex;justify-content:space-between;font-size:16px;font-weight:800;"><span>Total</span><span>Rs. ${total}</span></div>
+    </div>
+    <button class="btn-red" onclick="placeOrder(${total})">
+      <div style="display:flex;justify-content:space-between;align-items:center;padding:0 4px;">
+        <span>Place Order</span>
+        <span>Rs. ${total}</span>
+      </div>
+    </button>
+    <div style="height:16px;"></div>`;
+}
+
+let selectedPM='upi';
+function selectPM(pm){
+  selectedPM=pm;
+  ['upi','card','cod','wallet'].forEach(p=>{
+    const el=document.getElementById('pm-'+p);
+    if(!el)return;
+    if(p===pm){el.style.border='2px solid var(--red)';el.style.background='var(--red-light)';el.style.color='var(--red)';}
+    else{el.style.border='1.5px solid var(--border)';el.style.background='';el.style.color='var(--text)';}
+  });
+}
+
+function placeOrder(total){
+  const r=cartRestId?restaurants.find(r=>r.id===cartRestId):null;
+  const items=Object.entries(cart).filter(([k,v])=>v>0).map(([k,v])=>{
+    const [rid,mid]=k.split(':').map(Number);
+    const rest=restaurants.find(r=>r.id===rid);
+    const m=rest?rest.menu.find(i=>i.id===mid):null;
+    return m?{name:m.name,qty:v,price:m.price}:null;
+  }).filter(Boolean);
+  const order={
+    id:'SF'+Date.now(),
+    restaurant:r?r.name:'Restaurant',
+    items,total,
+    status:'confirmed',
+    time:new Date().toLocaleString('en-IN',{hour:'2-digit',minute:'2-digit',hour12:true,day:'2-digit',month:'short'}),
+    eta:'30-35 min'
+  };
+  placedOrders.unshift(order);
+  localStorage.setItem('sf_orders',JSON.stringify(placedOrders));
+  cart={};cartRestId=null;
+  updateCartBadge();
+  showToast('Order placed successfully!');
+  screenStack=[];
+  setTimeout(()=>{showScreen('tracking');renderTracking(order);},300);
+}
+
+function renderOrders(){
+  const el=document.getElementById('orders-content');
+  if(!el)return;
+  if(placedOrders.length===0){
+    el.innerHTML=`<div style="display:flex;flex-direction:column;align-items:center;padding:60px 20px;text-align:center;">
+      <svg width="80" height="80" viewBox="0 0 24 24" fill="none" stroke="#ddd" stroke-width="1.5"><path d="M9 5H7a2 2 0 00-2 2v12a2 2 0 002 2h10a2 2 0 002-2V7a2 2 0 00-2-2h-2"/><rect x="9" y="3" width="6" height="4" rx="1"/></svg>
+      <div style="font-size:18px;font-weight:800;color:var(--dark);margin-top:16px;">No orders yet</div>
+      <div style="font-size:13px;color:var(--muted);margin-top:6px;margin-bottom:24px;">Order your first meal</div>
+      <button class="btn-red" style="max-width:200px;" onclick="goScreen('home')">Browse Restaurants</button>
+    </div>`;
+    return;
+  }
+  el.innerHTML=placedOrders.map(o=>`
+    <div style="background:var(--white);border-radius:12px;padding:16px;margin-bottom:12px;cursor:pointer;" onclick="openOrder('${o.id}')">
+      <div style="display:flex;justify-content:space-between;align-items:flex-start;margin-bottom:8px;">
+        <div style="font-size:15px;font-weight:800;color:var(--dark);">${o.restaurant}</div>
+        <div style="font-size:11px;padding:4px 10px;border-radius:20px;font-weight:700;
+          background:${o.status==='delivered'?'#f0faf2':o.status==='confirmed'?'#fffbf0':'#fef2f2'};
+          color:${o.status==='delivered'?'#3ab54b':o.status==='confirmed'?'#f59e0b':'#e23744'};">
+          ${o.status.charAt(0).toUpperCase()+o.status.slice(1)}
+        </div>
+      </div>
+      <div style="font-size:12px;color:var(--muted);margin-bottom:8px;">${o.items.map(i=>i.qty+'x '+i.name).join(', ')}</div>
+      <div style="display:flex;justify-content:space-between;align-items:center;border-top:1px solid var(--border);padding-top:10px;">
+        <div style="font-size:13px;color:var(--muted);">${o.time}</div>
+        <div style="font-size:14px;font-weight:800;">Rs. ${o.total}</div>
+      </div>
+      <div style="display:flex;gap:8px;margin-top:10px;">
+        <button class="btn-outline" style="padding:8px;font-size:12px;">Reorder</button>
+        <button class="btn-red" style="padding:8px;font-size:12px;" onclick="event.stopPropagation();openOrder('${o.id}')">Track</button>
+      </div>
+    </div>
+  `).join('');
+}
+
+let trackingOrder=null;
+function openOrder(id){
+  trackingOrder=placedOrders.find(o=>o.id===id);
+  goScreen('tracking');
+}
+function renderTracking(order){
+  const o=order||trackingOrder||placedOrders[0];
+  if(!o)return;
+  trackingOrder=o;
+  const el=document.getElementById('tracking-content');
+  if(!el)return;
+  const steps=[
+    {label:'Order Placed',desc:'Your order has been received',done:true},
+    {label:'Preparing',desc:'Restaurant is preparing your food',done:true},
+    {label:'Out for Delivery',desc:'Our delivery partner is on the way',done:o.status==='out'||o.status==='delivered'},
+    {label:'Delivered',desc:'Enjoy your meal!',done:o.status==='delivered'},
+  ];
+  el.innerHTML=`
+    <div style="background:var(--white);border-radius:12px;padding:16px;margin-bottom:12px;">
+      <div style="font-size:18px;font-weight:800;color:var(--dark);text-align:center;margin-bottom:4px;">Arriving in ${o.eta}</div>
+      <div style="font-size:13px;color:var(--muted);text-align:center;">Order #${o.id}</div>
+      <div style="height:6px;background:var(--bg);border-radius:3px;margin:14px 0;overflow:hidden;">
+        <div style="height:100%;width:50%;background:var(--red);border-radius:3px;transition:width .5s;"></div>
+      </div>
+    </div>
+    <div style="background:var(--white);border-radius:12px;padding:16px;margin-bottom:12px;">
+      <div style="font-size:15px;font-weight:800;margin-bottom:16px;">Order Status</div>
+      ${steps.map((s,i)=>`
+        <div style="display:flex;gap:12px;align-items:flex-start;${i<steps.length-1?'margin-bottom:20px;':''}">
+          <div style="display:flex;flex-direction:column;align-items:center;gap:0;">
+            <div style="width:22px;height:22px;border-radius:50%;background:${s.done?'var(--red)':'var(--border)'};display:flex;align-items:center;justify-content:center;flex-shrink:0;">
+              ${s.done?`<svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="white" stroke-width="3"><polyline points="20 6 9 17 4 12"/></svg>`:''}
+            </div>
+            ${i<steps.length-1?`<div style="width:2px;height:24px;background:${s.done?'var(--red)':'var(--border)'};margin-top:2px;"></div>`:''}
+          </div>
+          <div>
+            <div style="font-size:14px;font-weight:700;color:${s.done?'var(--dark)':'var(--muted)'};">${s.label}</div>
+            <div style="font-size:12px;color:var(--muted);">${s.desc}</div>
+          </div>
+        </div>
+      `).join('')}
+    </div>
+    <div style="background:var(--white);border-radius:12px;padding:16px;margin-bottom:12px;">
+      <div style="font-size:15px;font-weight:800;margin-bottom:12px;">${o.restaurant}</div>
+      ${o.items.map(i=>`<div style="display:flex;justify-content:space-between;font-size:13px;margin-bottom:6px;">
+        <span style="color:var(--text);">${i.qty}x ${i.name}</span>
+        <span style="font-weight:600;">Rs. ${i.price*i.qty}</span>
+      </div>`).join('')}
+      <div style="border-top:1px solid var(--border);margin-top:10px;padding-top:10px;display:flex;justify-content:space-between;font-weight:800;">
+        <span>Total</span><span>Rs. ${o.total}</span>
+      </div>
+    </div>
+    <div style="background:var(--white);border-radius:12px;padding:16px;margin-bottom:16px;display:flex;align-items:center;gap:12px;">
+      <div style="width:44px;height:44px;border-radius:50%;background:#ffeef0;display:flex;align-items:center;justify-content:center;">
+        <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="var(--red)" stroke-width="2"><path d="M20 21v-2a4 4 0 00-4-4H8a4 4 0 00-4 4v2"/><circle cx="12" cy="7" r="4"/></svg>
+      </div>
+      <div style="flex:1;">
+        <div style="font-size:14px;font-weight:700;">Rahul (Delivery Partner)</div>
+        <div style="font-size:12px;color:var(--muted);">Hero Splendor - MP 20 AB 1234</div>
+      </div>
+      <div style="display:flex;gap:8px;">
+        <div style="width:38px;height:38px;border-radius:50%;background:var(--red-light);display:flex;align-items:center;justify-content:center;cursor:pointer;">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="var(--red)" stroke-width="2"><path d="M22 16.92v3a2 2 0 01-2.18 2 19.79 19.79 0 01-8.63-3.07A19.5 19.5 0 013.07 9.8 19.79 19.79 0 01.11 1.18 2 2 0 012.11 0h3a2 2 0 012 1.72 12.84 12.84 0 00.7 2.81 2 2 0 01-.45 2.11L6.91 7.91a16 16 0 006.72 6.72l1.27-.45a2 2 0 012.11.45 12.84 12.84 0 002.81.7A2 2 0 0122 16.92z"/></svg>
+        </div>
+      </div>
+    </div>`;
+}
+
+function doSearch(q){
+  const el=document.getElementById('search-results');
+  const sugg=document.getElementById('search-suggestions');
+  if(!q){el.innerHTML='';sugg.style.display='block';return;}
+  sugg.style.display='none';
+  const ql=q.toLowerCase();
+  const res=restaurants.filter(r=>r.name.toLowerCase().includes(ql)||r.cuisine.toLowerCase().includes(ql)||r.menu.some(m=>m.name.toLowerCase().includes(ql)));
+  if(res.length===0){el.innerHTML=`<div style="text-align:center;padding:40px;color:var(--muted);">No results for "${q}"</div>`;return;}
+  el.innerHTML=res.map(r=>`
+    <div style="display:flex;gap:12px;align-items:center;padding:12px;background:var(--white);border-radius:10px;margin-bottom:8px;cursor:pointer;" onclick="openRestaurant(${r.id})">
+      <div style="width:56px;height:56px;border-radius:10px;background:${r.bg};display:flex;align-items:center;justify-content:center;flex-shrink:0;">
+        <svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="${r.icon}" stroke-width="1.5"><path d="M18 8h1a4 4 0 010 8h-1"/><path d="M2 8h16v9a4 4 0 01-4 4H6a4 4 0 01-4-4V8z"/></svg>
+      </div>
+      <div style="flex:1;">
+        <div style="font-size:14px;font-weight:700;">${r.name}</div>
+        <div style="font-size:12px;color:var(--muted);">${r.cuisine}</div>
+        <div style="display:flex;align-items:center;gap:6px;margin-top:3px;">
+          <svg width="10" height="10" viewBox="0 0 24 24" fill="#3ab54b"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/></svg>
+          <span style="font-size:11px;font-weight:700;color:#3ab54b;">${r.rating}</span>
+          <span style="font-size:11px;color:var(--muted);">${r.time}</span>
+        </div>
+      </div>
+    </div>
+  `).join('');
+}
+function quickSearch(q){
+  document.getElementById('search-input').value=q;
+  doSearch(q);
+}
+
+function filterCat(cat){
+  catFilter=cat;
+  let list=restaurants;
+  if(cat!=='all') list=restaurants.filter(r=>r.cat.includes(cat));
+  if(homeFilter==='veg') list=list.filter(r=>r.veg);
+  else if(homeFilter==='rating') list=[...list].sort((a,b)=>b.rating-a.rating);
+  else if(homeFilter==='fast') list=[...list].sort((a,b)=>parseInt(a.time)-parseInt(b.time));
+  renderRestaurantList(list);
+}
+function setFilter(filter,el){
+  homeFilter=filter;
+  document.querySelectorAll('.chip').forEach(c=>{c.classList.remove('active');});
+  el.classList.add('active');
+  filterCat(catFilter);
+}
+
+renderRestaurantList(restaurants);
+updateCartBadge();
+</script>
